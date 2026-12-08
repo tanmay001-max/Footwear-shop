@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Tanmay Footwear — explore everyday, casual and stylish footwear at Makhmalabad Naka, Panchawadi, Nashik.">
+  <title>Tanmay Footwear | Step Into Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101010;--panel:#191919;--cream:#f5f0e7;--muted:#b9b2a7;--gold:#e8b65b;--line:rgba(255,255,255,.12)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--cream);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .topbar{padding:12px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);letter-spacing:.08em}
+    .topbar strong{color:var(--gold);font-weight:700}
+    header{position:sticky;top:0;z-index:20;background:rgba(16,16,16,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:20px;font-weight:800;letter-spacing:.04em}.logo span{color:var(--gold)}
+    .navlinks{display:flex;gap:30px;font-size:13px;color:var(--muted)}
+    .navlinks a:hover{color:var(--gold)}
+    .menu{display:none;background:none;color:white;border:0;font-size:25px}
+    .hero{min-height:660px;padding:95px 7% 80px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;position:relative;isolation:isolate}
+    .hero:before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:#b77b2c;filter:blur(150px);opacity:.16;right:10%;top:10%;z-index:-1}
+    .eyebrow{color:var(--gold);font-size:12px;letter-spacing:.25em;text-transform:uppercase;font-weight:700}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(52px,7vw,92px);line-height:1.02;margin:22px 0}
+    h1 em{color:var(--gold);font-style:normal}
+    .hero p{max-width:480px;color:var(--muted);line-height:1.8;font-size:15px}
+    .actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+    .btn{padding:15px 23px;border-radius:3px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.3s;display:inline-flex;align-items:center;justify-content:center}
+    .primary{background:var(--gold);color:#17120a}.primary:hover{transform:translateY(-4px);box-shadow:0 12px 30px #e8b65b35}
+    .secondary{border:1px solid #ffffff50}.secondary:hover{border-color:var(--gold);color:var(--gold)}
+    .hero-art{min-height:440px;position:relative;display:grid;place-items:center}
+    .halo{width:min(390px,85vw);aspect-ratio:1;border:1px solid #e8b65b55;border-radius:50%;display:grid;place-items:center;animation:rotate 24s linear infinite;position:relative}
+    .halo:before,.halo:after{content:"";position:absolute;border:1px solid #e8b65b35;border-radius:50%}.halo:before{inset:25px}.halo:after{inset:55px}
+    .shoe{font-size:clamp(125px,20vw,210px);filter:drop-shadow(0 25px 25px #000);transform:rotate(-24deg);animation:float 4s ease-in-out infinite;z-index:2}
+    .orbit{position:absolute;width:14px;height:14px;background:var(--gold);border-radius:50%;top:35px;left:70px;box-shadow:0 0 25px var(--gold)}
+    .art-label{position:absolute;bottom:25px;right:5%;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0;overflow:hidden;color:var(--gold);font-size:12px;letter-spacing:.2em;white-space:nowrap}
+    .ticker-track{display:inline-block;animation:marquee 24s linear infinite}.ticker span{margin:0 35px}
+    section{padding:100px 7%}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:42px}
+    h2{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,58px);line-height:1.1}
+    .section-head p{color:var(--muted);max-width:390px;line-height:1.7;font-size:14px}
+    .collections{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .collection{min-height:330px;background:linear-gradient(145deg,#29231b,#171717);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:.35s}
+    .collection:hover{transform:translateY(-8px);border-color:#e8b65b88}
+    .collection:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #e8b65b40;border-radius:50%;right:-60px;top:65px}
+    .collection .emoji{font-size:78px;align-self:center;filter:drop-shadow(0 15px 12px #0008);transition:.4s}
+    .collection:hover .emoji{transform:scale(1.12) rotate(-12deg)}
+    .collection small{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:10px}
+    .collection h3{font-family:'Playfair Display',serif;font-size:28px;margin-top:8px}
+    .about{background:#171717;display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+    .about-art{min-height:380px;background:radial-gradient(circle at 50% 45%,#8c602d55,transparent 55%),#202020;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+    .about-art .bigshoe{font-size:150px;transform:rotate(-22deg);animation:float 5s ease-in-out infinite}
+    .stamp{position:absolute;bottom:25px;left:25px;border:1px solid #e8b65b88;padding:12px 15px;color:var(--gold);font-size:10px;letter-spacing:.15em}
+    .about-copy p{color:var(--muted);line-height:1.9;margin-top:22px;font-size:15px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+    .feature{border-top:1px solid var(--gold);padding-top:14px}.feature strong{display:block;font-size:13px}.feature span{color:var(--muted);font-size:11px}
+    .visit{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}
+    .details{margin-top:30px;display:grid;gap:22px}
+    .detail{display:flex;gap:16px;align-items:flex-start}.detail-icon{width:42px;height:42px;display:grid;place-items:center;background:#e8b65b18;color:var(--gold);font-size:18px;flex-shrink:0}
+    .detail small{display:block;color:var(--gold);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:5px}
+    .detail p{color:var(--muted);font-size:14px;line-height:1.6}
+    .map{min-height:350px;background:#202020;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px}
+    .map .pin{font-size:45px;margin-bottom:16px}.map p{color:var(--muted);line-height:1.7;margin:12px 0 22px;font-size:14px}
+    footer{padding:28px 7%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+    footer strong{color:var(--gold)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+    @keyframes float{0%,100%{translate:0 0}50%{translate:0 -18px}}
+    @keyframes rotate{to{transform:rotate(360deg)}}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:75px;text-align:center}.hero p{margin:auto}.actions{justify-content:center}.hero-art{min-height:330px}.section-head{display:block}.section-head p{margin-top:18px}.collections{grid-template-columns:1fr}.collection{min-height:270px}.about,.visit{grid-template-columns:1fr;gap:35px}.about{padding-top:75px;padding-bottom:75px}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#141414;padding:25px 7%;flex-direction:column;gap:20px}.navlinks.open{display:flex}.menu{display:block}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><span>MAKHMLABAD NAKA · PANCHAWADI · NASHIK</span><strong>STEP INTO STYLE</strong></div>
+  <header><nav>
+    <a class="logo" href="#home">TANMAY <span>FOOTWEAR.</span></a>
+    <div class="navlinks" id="navlinks"><a href="#home">HOME</a><a href="#collections">COLLECTIONS</a><a href="#about">ABOUT</a><a href="#visit">VISIT US</a></div>
+    <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+  </nav></header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">Your neighbourhood footwear store</div>
+        <h1>Every step.<br><em>Your style.</em></h1>
+        <p>Find a pair that feels right and looks even better. Explore footwear for your everyday plans, casual outings and special moments at Tanmay Footwear.</p>
+        <div class="actions"><a class="btn primary" href="#collections">Explore styles&nbsp; ↗</a><a class="btn secondary" href="#visit">Find our store</a></div>
+      </div>
+      <div class="hero-art reveal"><div class="halo"><span class="orbit"></span><div class="shoe" aria-label="shoe illustration">👟</div></div><div class="art-label">COMFORT · CONFIDENCE · STYLE</div></div>
+    </section>
+    <div class="ticker"><div class="ticker-track"><span>FIND YOUR FIT ✦</span><span>WALK YOUR WAY ✦</span><span>STEP INTO STYLE ✦</span><span>FIND YOUR FIT ✦</span><span>WALK YOUR WAY ✦</span><span>STEP INTO STYLE ✦</span></div></div>
+    <section id="collections">
+      <div class="section-head reveal"><div><div class="eyebrow">Explore the store</div><h2>Styles for every step.</h2></div><p>From relaxed everyday looks to sporty favourites, discover a style that matches your day.</p></div>
+      <div class="collections">
+        <article class="collection reveal"><div><small>01 / Everyday</small><h3>Casual Wear</h3></div><div class="emoji">👟</div><small>Easy-going everyday style ↗</small></article>
+        <article class="collection reveal"><div><small>02 / Active</small><h3>Sports Style</h3></div><div class="emoji">🏃</div><small>Made for movement ↗</small></article>
+        <article class="collection reveal"><div><small>03 / Classic</small><h3>Daily Comfort</h3></div><div class="emoji">👞</div><small>Comfort meets simplicity ↗</small></article>
+      </div>
+      <p style="color:#938b7e;font-size:11px;margin-top:18px">Collection categories are illustrative. Visit the store to check current styles, sizes and availability.</p>
+    </section>
+    <section class="about" id="about">
+      <div class="about-art reveal"><div class="bigshoe">👟</div><div class="stamp">LOCAL STORE · NASHIK</div></div>
+      <div class="about-copy reveal"><div class="eyebrow">A little about us</div><h2>Good shoes.<br>Good days.</h2><p>Welcome to Tanmay Footwear, your local footwear destination in Panchawadi, Nashik. We believe the right pair can add comfort and confidence to every step. Drop by, explore the collection and find a pair that feels like you.</p><div class="features"><div class="feature"><strong>Everyday</strong><span>Wearable styles</span></div><div class="feature"><strong>Your choice</strong><span>Find your fit</span></div><div class="feature"><strong>Local</strong><span>Right here in Nashik</span></div></div></div>
+    </section>
+    <section id="visit">
+      <div class="visit">
+        <div class="reveal"><div class="eyebrow">Come say hello</div><h2>Visit our store.</h2><p style="color:var(--muted);line-height:1.8;margin-top:15px">We'd be happy to help you find your next favourite pair.</p>
+          <div class="details">
+            <div class="detail"><div class="detail-icon">⌖</div><div><small>Store address</small><p>Makhmalabad Naka, Panchawadi,<br>Nashik, Maharashtra, India</p></div></div>
+            <div class="detail"><div class="detail-icon">☎</div><div><small>Contact number</small><p id="phoneText"><a href="tel:+919011909187">+91 90119 09187</a></p></div></div>
+            <div class="detail"><div class="detail-icon">✆</div><div><small>WhatsApp</small><p><a href="https://wa.me/919011909187" target="_blank" rel="noopener">Chat with Tanmay Footwear ↗</a></p></div></div>
+            <div class="detail"><div class="detail-icon">◷</div><div><small>Store timings</small><p>Please contact the store for current opening hours.</p></div></div>
+          </div>
+        </div>
+        <div class="map reveal"><div class="pin">📍</div><h3 style="font-family:'Playfair Display',serif;font-size:27px">Find Tanmay Footwear</h3><p>Makhmalabad Naka, Panchawadi, Nashik, Maharashtra</p><a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tanmay+Footwear+Makhmalabad+Naka+Panchawadi+Nashik">Open in Google Maps&nbsp; ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> <strong>TANMAY FOOTWEAR</strong>. All rights reserved.</span><span>Made with care in Nashik ✦</span></footer>
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const menu=document.getElementById('menu'),links=document.getElementById('navlinks');
+    menu.addEventListener('click',()=>links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
